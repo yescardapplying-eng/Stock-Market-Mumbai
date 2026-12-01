@@ -89,6 +89,11 @@ export default function Footer() {
                   Learning Resources
                 </Link>
               </li>
+              <li>
+                <Link href="/blog" className="hover:text-[#22C55E] transition-colors font-medium text-[#4ADE80]">
+                  Blog
+                </Link>
+              </li>
             </ul>
           </div>
 

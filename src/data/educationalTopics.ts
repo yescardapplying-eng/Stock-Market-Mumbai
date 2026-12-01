@@ -163,7 +163,7 @@ export const EDUCATIONAL_TOPICS: Record<string, TopicPageContent> = {
     relatedLinks: [
       { title: 'Candlestick Patterns Explained', href: '/candlestick-patterns' },
       { title: 'Swing Trading Explained', href: '/swing-trading-explained' },
-      { title: 'Price Action vs Indicators (Blog)', href: '/blog/price-action-vs-indicators-guide' },
+      { title: 'Technical Analysis & Price Action (Blog)', href: '/blog/technical-analysis-price-action-guide-india' },
       { title: 'Risk-Reward Calculator', href: '/tools/risk-reward-calculator' },
     ],
   },
@@ -314,7 +314,7 @@ export const EDUCATIONAL_TOPICS: Record<string, TopicPageContent> = {
     ],
     relatedLinks: [
       { title: 'Stock Market Basics for Beginners', href: '/stock-market-basics' },
-      { title: 'Beginner Learning Roadmap (Blog)', href: '/blog/stock-market-education-mumbai-beginners-roadmap' },
+      { title: 'Beginner Learning Roadmap (Blog)', href: '/blog/stock-market-basics-beginners-roadmap-india' },
       { title: 'Our Online Services', href: '/our-services' },
       { title: 'Compare Course Packages', href: '/our-packages' },
     ],
@@ -391,7 +391,7 @@ export const EDUCATIONAL_TOPICS: Record<string, TopicPageContent> = {
     relatedLinks: [
       { title: 'Position Sizing Calculator', href: '/tools/position-sizing-calculator' },
       { title: 'Risk-Reward Calculator', href: '/tools/risk-reward-calculator' },
-      { title: '5 Risk Management Rules (Blog)', href: '/blog/risk-management-rules-mumbai-traders' },
+      { title: 'Position Sizing & Risk Rules (Blog)', href: '/blog/trading-risk-management-position-sizing-rules' },
       { title: 'Trading Psychology Guide', href: '/trading-psychology' },
     ],
   },
@@ -541,7 +541,7 @@ export const EDUCATIONAL_TOPICS: Record<string, TopicPageContent> = {
     ],
     relatedLinks: [
       { title: 'How to Read an NSE Option Chain', href: '/option-chain-explained' },
-      { title: 'Option Chain & Open Interest (Blog)', href: '/blog/option-chain-open-interest-explained' },
+      { title: 'Option Chain & Open Interest (Blog)', href: '/blog/option-chain-open-interest-analysis-explained' },
       { title: 'Stock Market Risk Management', href: '/risk-management' },
       { title: 'Brokerage Calculator', href: '/tools/brokerage-calculator' },
     ],
@@ -617,7 +617,7 @@ export const EDUCATIONAL_TOPICS: Record<string, TopicPageContent> = {
     ],
     relatedLinks: [
       { title: 'Futures and Options Basics in India', href: '/fo-basics' },
-      { title: 'NSE Option Chain & Open Interest (Blog)', href: '/blog/option-chain-open-interest-explained' },
+      { title: 'NSE Option Chain & Open Interest (Blog)', href: '/blog/option-chain-open-interest-analysis-explained' },
       { title: 'Stock Market Risk Management', href: '/risk-management' },
       { title: 'Online Course Packages', href: '/our-packages' },
     ],
@@ -843,7 +843,7 @@ export const EDUCATIONAL_TOPICS: Record<string, TopicPageContent> = {
     ],
     relatedLinks: [
       { title: 'Technical Analysis for Beginners', href: '/technical-analysis' },
-      { title: 'Price Action vs Indicators (Blog)', href: '/blog/price-action-vs-indicators-guide' },
+      { title: 'Technical Analysis & Price Action (Blog)', href: '/blog/technical-analysis-price-action-guide-india' },
       { title: 'Swing Trading Explained', href: '/swing-trading-explained' },
       { title: 'Intraday Trading Basics', href: '/intraday-trading-basics' },
     ],

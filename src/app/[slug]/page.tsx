@@ -16,6 +16,8 @@ import FeaturedServices from '@/components/home/FeaturedServices';
 import LearningJourney from '@/components/home/LearningJourney';
 import LocationCoverageSection from '@/components/location/LocationCoverageSection';
 import FeaturedPackagesTeaser from '@/components/home/FeaturedPackagesTeaser';
+import BlogArticlesSection from '@/components/home/BlogArticlesSection';
+import LocationLocalGuidePreview from '@/components/location/LocationLocalGuidePreview';
 import TestimonialSection from '@/components/home/TestimonialSection';
 import RiskAwarenessBanner from '@/components/home/RiskAwarenessBanner';
 import LocationFaqs from '@/components/location/LocationFaqs';
@@ -127,16 +129,22 @@ export default async function LocationLandingPageRoute({
       {/* 7. Featured Packages Teaser */}
       <FeaturedPackagesTeaser />
 
-      {/* 8. Testimonials Section */}
+      {/* 8. Top 3 Educational Blog Cards */}
+      <BlogArticlesSection />
+
+      {/* 9. Compact Local Guide Preview Section (Read More -> /locations/[slug]) */}
+      <LocationLocalGuidePreview location={location} />
+
+      {/* 10. Testimonials Section */}
       <TestimonialSection />
 
-      {/* 9. Risk Awareness Banner (SEBI Compliance Notice) */}
+      {/* 11. Risk Awareness Banner (SEBI Compliance Notice) */}
       <RiskAwarenessBanner />
 
-      {/* 10. Localized FAQs (with FAQPage JSON-LD) */}
+      {/* 12. Localized FAQs (with FAQPage JSON-LD) */}
       <LocationFaqs location={location} />
 
-      {/* 11. Final CTA */}
+      {/* 13. Final CTA */}
       <LocationFinalCTA location={location} />
     </>
   );

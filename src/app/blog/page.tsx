@@ -1,30 +1,35 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Clock, BookOpen, Calendar } from 'lucide-react';
+import { ShieldCheck, BookOpen } from 'lucide-react';
 import AccordionFaq from '@/components/ui/AccordionFaq';
-import { BLOG_POSTS } from '@/data/blogArticles';
+import BlogDirectoryClient from '@/components/blog/BlogDirectoryClient';
+import { BLOG_POSTS, BLOG_CATEGORIES } from '@/data/blogArticles';
 import { buildBreadcrumbSchema, buildPageMetadata, safeJsonLd } from '@/lib/seo';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Stock Market Blog | Trading Education & Learning Guides',
+  title: 'Stock Market Education Blog | 22 Comprehensive Guides | Stock Market Mumbai',
   description:
-    'Read educational articles about stock-market basics, technical analysis, price action, options concepts and risk management for Indian learners.',
+    'Read 22 non-advisory educational stock market guides covering market basics, price action, NSE option chain, risk management, fundamentals and scam prevention.',
   path: '/blog',
 });
 
 const BLOG_FAQS = [
   {
-    q: 'Are blog articles on Stock Market Mumbai meant as stock recommendations?',
-    a: 'No. Every article is strictly educational and covers risk awareness, chart concepts, option chain literacy, and structured learning steps.',
+    q: 'Are the 22 blog articles on Stock Market Mumbai meant as stock recommendations or trading calls?',
+    a: 'No. Every guide is 100% educational and strictly non-advisory, covering risk management, chart concepts, option chain literacy, fundamental ratios, and structured learning steps without tips or profit promises.',
   },
   {
     q: 'How are blog articles different from your Learning Resources guides?',
-    a: 'Our Learning Resources hub provides comprehensive foundational topic guides, while blog articles focus on specific questions, concept comparisons, and beginner roadmaps.',
+    a: 'Our Learning Resources hub provides concise topic glossaries and foundational overviews, while our 22 long-form blog articles provide 1,500–2,000+ word deep dives, worked hypothetical NSE examples, comparison tables, and 2027 roadmaps.',
   },
   {
-    q: 'Can readers suggest a stock market concept for future educational articles?',
-    a: 'Yes. Use our Contact Us page to suggest market topics you would like explained clearly.',
+    q: 'Can working professionals and beginners learn these concepts cleanly after office hours?',
+    a: 'Yes! Several guides are tailored specifically for after-office Daily/Weekly analysis across India, paired cleanly with our 100% online Basic (₹24,999), Our Pro (₹55,999), and Ultra Pro (₹95,999) cohorts.',
+  },
+  {
+    q: 'Can readers suggest an Indian stock market topic for upcoming guides?',
+    a: 'Yes. Visit our Contact Us page or email info@stockmarketmumbai.in to request educational topics you would like explained clearly.',
   },
 ];
 
@@ -45,7 +50,7 @@ export default function BlogIndexPage() {
   };
 
   return (
-    <div className="bg-[#F8FAFC] min-h-screen py-10 sm:py-14">
+    <div className="bg-[#F8FAFC] min-h-screen">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbSchema) }}
@@ -54,75 +59,62 @@ export default function BlogIndexPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonLd(faqSchema) }}
       />
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <nav aria-label="Breadcrumb" className="mb-6">
-          <ol className="flex items-center space-x-2 text-xs text-slate-500">
-            <li><Link href="/" className="hover:text-[#16A34A]">Home</Link></li>
-            <li>/</li>
-            <li className="text-[#0B2545] font-semibold" aria-current="page">Blog</li>
-          </ol>
-        </nav>
 
-        <div className="text-center max-w-2xl mx-auto mb-12 animate-fade-in-up">
-          <span className="inline-block px-3.5 py-1 rounded-full text-xs font-bold uppercase bg-[#DCFCE7] text-[#15803D] mb-3">
-            Educational Articles
-          </span>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#0B2545]">
-            Stock Market Education Blog and Learning Articles
-          </h1>
-          <p className="mt-3 text-sm sm:text-base text-[#1E293B]/80">
-            Practical, non-advisory reading on risk management, price action, option chains, and beginner learning plans.
-          </p>
+      {/* Editorial Hero Section */}
+      <section className="relative overflow-hidden bg-gradient-to-b from-[#0B2545] via-[#091E3A] to-[#071A33] text-white pt-8 pb-14 sm:pt-10 sm:pb-16 border-b border-[#13345E]">
+        <div
+          className="absolute inset-0 opacity-10 bg-[radial-gradient(#16A34A_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none"
+          aria-hidden="true"
+        />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <nav aria-label="Breadcrumb" className="mb-6">
+            <ol className="flex items-center space-x-2 text-xs text-slate-300">
+              <li>
+                <Link href="/" className="hover:text-[#4ADE80] transition-colors">
+                  Home
+                </Link>
+              </li>
+              <li>/</li>
+              <li className="text-[#4ADE80] font-semibold" aria-current="page">
+                Blog
+              </li>
+            </ol>
+          </nav>
+
+          <div className="max-w-3xl space-y-4">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#16A34A]/20 border border-[#16A34A]/40 text-[#4ADE80] text-xs font-bold uppercase tracking-wider">
+              <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>22 Comprehensive Indian Market Guides</span>
+            </div>
+
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-[1.15]">
+              Stock Market Education Blog &amp; Deep-Dive Guides
+            </h1>
+
+            <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl">
+              Explore structured, non-advisory learning guides on Price Action, Risk Sizing, Option Chain Open Interest, Fundamental Statements, and Scam Prevention tailored for learners across Mumbai &amp; India.
+            </p>
+
+            <div className="inline-flex items-center gap-2 text-xs text-slate-300 pt-1">
+              <ShieldCheck className="w-4 h-4 text-[#22C55E] shrink-0" aria-hidden="true" />
+              <span>100% Educational • Zero Stock Tips • No Profit Guarantees</span>
+            </div>
+          </div>
         </div>
+      </section>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-7 mb-16">
-          {BLOG_POSTS.map((post, idx) => (
-            <article
-              key={post.slug}
-              className={`bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-xs card-hover-lift reveal-on-scroll stagger-${(idx % 4) + 1} flex flex-col justify-between`}
-            >
-              <div>
-                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 mb-3">
-                  <span className="px-2.5 py-0.5 rounded-full bg-[#DCFCE7] text-[#15803D] font-bold">
-                    {post.category}
-                  </span>
-                  <div className="flex items-center gap-3">
-                    <span className="inline-flex items-center gap-1">
-                      <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
-                      {post.publishedDate}
-                    </span>
-                    <span className="inline-flex items-center gap-1">
-                      <Clock className="w-3.5 h-3.5" aria-hidden="true" />
-                      {post.readTime}
-                    </span>
-                  </div>
-                </div>
-                <h2 className="text-xl font-bold text-[#0B2545] mb-2">
-                  <Link href={`/blog/${post.slug}`} className="hover:text-[#16A34A] transition-colors">
-                    {post.title}
-                  </Link>
-                </h2>
-                <p className="text-sm text-slate-600 mb-3 leading-relaxed">{post.excerpt}</p>
-                <p className="text-[11px] text-slate-400 mb-5">By {post.authorName}</p>
-              </div>
-              <Link
-                href={`/blog/${post.slug}`}
-                className="btn-smooth inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-xs font-bold bg-[#16A34A] hover:bg-[#15803D] text-white w-fit"
-              >
-                <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Read More</span>
-              </Link>
-            </article>
-          ))}
-        </div>
+      {/* Interactive Blog Directory */}
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-12">
+        <BlogDirectoryClient posts={BLOG_POSTS} categories={BLOG_CATEGORIES} />
 
-        <section className="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-sm max-w-4xl mx-auto reveal-on-scroll">
+        {/* Blog Index FAQs */}
+        <section className="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-xs max-w-4xl mx-auto reveal-on-scroll">
           <h2 className="text-2xl font-extrabold text-[#0B2545] text-center mb-6">
-            Blog FAQs
+            Blog &amp; Editorial FAQs
           </h2>
           <AccordionFaq items={BLOG_FAQS} defaultOpenIndex={null} />
         </section>
-      </div>
+      </main>
     </div>
   );
 }

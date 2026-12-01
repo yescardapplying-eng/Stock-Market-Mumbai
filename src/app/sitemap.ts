@@ -3,7 +3,7 @@ import { BLOG_POSTS } from '@/data/blogArticles';
 import { getAllLocationLandingPages } from '@/data/locationLandingPages';
 import { SITE_URL } from '@/lib/seo';
 
-const LAST_CONTENT_UPDATE = '2026-11-18';
+const LAST_CONTENT_UPDATE = '2026-12-01';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = SITE_URL;
@@ -84,7 +84,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const locationPages: MetadataRoute.Sitemap = getAllLocationLandingPages().map((item) => ({
     url: `${baseUrl}/stock-market-classes-in-${item.slug}`,
-    lastModified: new Date().toISOString().split('T')[0],
+    lastModified: LAST_CONTENT_UPDATE,
+    changeFrequency: 'weekly' as const,
+    priority: 0.8,
+  }));
+
+  const locationGuidePages: MetadataRoute.Sitemap = getAllLocationLandingPages().map((item) => ({
+    url: `${baseUrl}/locations/${item.slug}`,
+    lastModified: '2026-12-01',
     changeFrequency: 'weekly' as const,
     priority: 0.8,
   }));
@@ -96,6 +103,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...resourcePages,
     ...blogPages,
     ...locationPages,
+    ...locationGuidePages,
     ...legalPages,
   ];
 }

@@ -65,6 +65,7 @@ export default function LeadEnquiryModal() {
   const [capitalRange, setCapitalRange] = useState('Above Rs 50,000');
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState('');
+  const [overrideTargetLocation, setOverrideTargetLocation] = useState<string | null>(null);
   const { t } = useLanguage();
 
   if (prevPathname !== pathname) {
@@ -72,7 +73,25 @@ export default function LeadEnquiryModal() {
     setIsOpen(false);
     setStatus('idle');
     setErrorMessage('');
+    setOverrideTargetLocation(null);
   }
+
+  useEffect(() => {
+    const handleOpenEvent = (e: Event) => {
+      const custom = e as CustomEvent<{ state?: string; targetLocation?: string }>;
+      if (custom.detail?.state && INDIAN_STATES_AND_UTS.includes(custom.detail.state)) {
+        setSelectedState(custom.detail.state);
+      }
+      if (custom.detail?.targetLocation) {
+        setOverrideTargetLocation(custom.detail.targetLocation);
+      }
+      setStatus('idle');
+      setErrorMessage('');
+      setIsOpen(true);
+    };
+    window.addEventListener('smm:open-lead-modal', handleOpenEvent);
+    return () => window.removeEventListener('smm:open-lead-modal', handleOpenEvent);
+  }, []);
 
   useEffect(() => {
     if (pathname && pathname.startsWith('/admin')) {
@@ -154,11 +173,16 @@ export default function LeadEnquiryModal() {
     setStatus('submitting');
 
     try {
-      let targetLocation: string | null = null;
+      let targetLocation: string | null = overrideTargetLocation;
       const currentPath =
         typeof window !== 'undefined' ? window.location.pathname : pathname || '/';
-      if (currentPath.includes('/stock-market-classes-in-')) {
+      if (!targetLocation && currentPath.includes('/stock-market-classes-in-')) {
         const parts = currentPath.split('/stock-market-classes-in-');
+        if (parts[1]) {
+          targetLocation = parts[1].replace(/\/$/, '').replace(/-/g, ' ').toUpperCase();
+        }
+      } else if (!targetLocation && currentPath.includes('/locations/')) {
+        const parts = currentPath.split('/locations/');
         if (parts[1]) {
           targetLocation = parts[1].replace(/\/$/, '').replace(/-/g, ' ').toUpperCase();
         }

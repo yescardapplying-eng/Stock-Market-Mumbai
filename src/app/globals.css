@@ -204,6 +204,12 @@ textarea:focus-visible {
   transform: translateY(0);
 }
 
+/* Guarantee long-form SEO article containers never stall at opacity 0 */
+.article-prose {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
 /* Smooth Accordion Height Animation */
 .accordion-content {
   display: grid;

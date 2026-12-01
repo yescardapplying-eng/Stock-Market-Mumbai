@@ -27,23 +27,30 @@ export default function ScrollAnimationObserver() {
         });
       },
       {
-        rootMargin: '0px 0px -20px 0px',
-        threshold: 0.04,
+        rootMargin: '0px 0px -10px 0px',
+        threshold: 0.01,
       }
     );
 
     const elements = document.querySelectorAll('.reveal-on-scroll');
-    elements.forEach((el) => observer.observe(el));
+    elements.forEach((el) => {
+      // Never hide tall containers that exceed viewport height
+      if (el.getBoundingClientRect().height > window.innerHeight * 0.9) {
+        el.classList.add('is-revealed');
+      } else {
+        observer.observe(el);
+      }
+    });
 
-    // Fallback safety: reveal any visible elements after brief delay
+    // Fallback safety: reveal any visible or passed elements after brief delay
     const fallbackTimer = setTimeout(() => {
       document.querySelectorAll('.reveal-on-scroll:not(.is-revealed)').forEach((el) => {
         const rect = el.getBoundingClientRect();
-        if (rect.top < window.innerHeight + 100) {
+        if (rect.top < window.innerHeight + 150) {
           el.classList.add('is-revealed');
         }
       });
-    }, 350);
+    }, 300);
 
     return () => {
       observer.disconnect();
